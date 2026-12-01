@@ -40,10 +40,17 @@ const AntdThemeProvider = ({ children }: Props) => {
         setAntdTheme(value);
     }, []);
 
-    // Updates the background colors of the body and root elements.
+    // Updates the background colors of the body and root elements and the scrollbar colors.
     // Combine this with useEffect hook using useToken hook's return value as a dependency.
     const updateBackground = React.useCallback(
         (token: GlobalToken) => {
+            // The scrollbar thumb colors used by index.css. In dark mode colorPrimaryBorder can equal the
+            // colorPrimaryBg page background, so stronger primary shades are used there.
+            const dark = antdTheme === "dark";
+            const rootStyle = document.documentElement.style;
+            rootStyle.setProperty("--scrollbar-thumb", dark ? token.colorPrimaryActive : token.colorPrimaryBorder);
+            rootStyle.setProperty("--scrollbar-thumb-hover", dark ? token.colorPrimaryHover : token.colorPrimary);
+
             const body = document.querySelector("body");
             if (body) {
                 body.style.backgroundColor = antdTheme === "dark" ? "black" : "white";
