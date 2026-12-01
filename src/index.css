@@ -38,3 +38,51 @@ body {
 h1 {
   text-align: center;
 }
+
+/* Scrollbars in the antd primary color; the variables are set from the theme tokens in AntdThemeContext. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: var(--scrollbar-thumb, #91caff);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover, #1677ff);
+}
+
+/* Antd tables set scrollbar-color, which disables ::-webkit-scrollbar in Chromium; reset it so tables match. */
+body .ant-table-wrapper .ant-table {
+  scrollbar-color: auto;
+}
+
+/* The virtual table draws its own scrollbar thumbs as elements with inline styles instead of native scrollbars. */
+.ant-table-tbody-virtual-scrollbar-thumb {
+  border-radius: 4px !important;
+  background: var(--scrollbar-thumb, #91caff) !important;
+}
+
+.ant-table-tbody-virtual-scrollbar-thumb:hover,
+.ant-table-tbody-virtual-scrollbar-thumb-moving {
+  background: var(--scrollbar-thumb-hover, #1677ff) !important;
+}
+
+/* Firefox has no ::-webkit-scrollbar: a thin scrollbar in the same color. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb, #91caff) transparent;
+  }
+
+  body .ant-table-wrapper .ant-table {
+    scrollbar-color: var(--scrollbar-thumb, #91caff) transparent;
+  }
+}
